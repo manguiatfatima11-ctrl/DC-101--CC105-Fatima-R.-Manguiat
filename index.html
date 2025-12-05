@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Information System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">🎓</div>
+            <h1>Student Information System</h1>
+            <p class="subtitle">Manage your students with ease</p>
+        </div>
+
+        <div class="form-card">
+            <h2>Add New Student</h2>
+            <form id="studentForm">
+                <div class="input-group">
+                    <label for="name">👤 Student Name</label>
+                    <input type="text" id="name" placeholder="Enter student name" required>
+                </div>
+                <div class="input-group">
+                    <label for="course">📚 Course</label>
+                    <input type="text" id="course" placeholder="Enter course name" required>
+                </div>
+                <div class="input-group">
+                    <label for="year">📅 Year Level</label>
+                    <input type="number" id="year" placeholder="Enter year level" min="1" max="10" required>
+                </div>
+                <button type="submit" class="btn-primary">
+                    <span>➕ Add Student</span>
+                </button>
+            </form>
+        </div>
+
+        <div class="table-card">
+            <div class="table-header">
+                <h2>📋 Student List</h2>
+                <span class="student-count" id="studentCount">0 students</span>
+            </div>
+            <div class="table-wrapper">
+                <table id="studentTable">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Course</th>
+                            <th>Year</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

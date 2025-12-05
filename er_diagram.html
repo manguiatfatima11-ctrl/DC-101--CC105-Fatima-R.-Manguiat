@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ER Diagram - Student Information System</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        .diagram-container {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 40px;
+            border: 2px solid #e0e0e0;
+        }
+
+        .schema-section {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid #e0e0e0;
+        }
+
+        .schema-section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .table-schema {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .table-schema h3 {
+            color: #764ba2;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .table-schema h3::before {
+            content: "📊";
+            font-size: 1.5rem;
+        }
+
+        .attribute-list {
+            list-style: none;
+        }
+
+        .attribute-list li {
+            padding: 12px;
+            margin-bottom: 8px;
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .attribute-name {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .attribute-type {
+            color: #666;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        .attribute-constraints {
+            color: #667eea;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .visual-schema {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin-top: 20px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            line-height: 1.8;
+            border: 2px solid #667eea;
+            overflow-x: auto;
+        }
+
+        .key {
+            color: #f5576c;
+            font-weight: bold;
+        }
+
+        .notes {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 30px;
+        }
+
+        .notes h3 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .notes ul {
+            margin-left: 20px;
+            color: #856404;
+        }
+
+        .notes li {
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎓 Entity-Relationship Diagram</h1>
+        <p class="subtitle">Student Information System Database Schema</p>
+
+        <div class="diagram-container">
+            <div class="mermaid">
+erDiagram
+    STUDENTS {
+        int id PK "AUTO_INCREMENT"
+        varchar name "VARCHAR(100)"
+        varchar course "VARCHAR(50)"
+        int year_level
+    }
+            </div>
+        </div>
+
+        <div class="schema-section">
+            <h2>📋 Database Schema Details</h2>
+
+            <div class="table-schema">
+                <h3>STUDENTS Table</h3>
+                <ul class="attribute-list">
+                    <li>
+                        <span>
+                            <span class="attribute-name">id</span>
+                            <span class="attribute-constraints">PRIMARY KEY • AUTO_INCREMENT</span>
+                        </span>
+                        <span class="attribute-type">INT</span>
+                    </li>
+                    <li>
+                        <span>
+                            <span class="attribute-name">name</span>
+                        </span>
+                        <span class="attribute-type">VARCHAR(100)</span>
+                    </li>
+                    <li>
+                        <span>
+                            <span class="attribute-name">course</span>
+                        </span>
+                        <span class="attribute-type">VARCHAR(50)</span>
+                    </li>
+                    <li>
+                        <span>
+                            <span class="attribute-name">year_level</span>
+                        </span>
+                        <span class="attribute-type">INT</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="visual-schema">
+┌─────────────────────────────────────┐
+│          STUDENTS                    │
+├─────────────────────────────────────┤
+│ <span class="key">PK</span> │ id          │ INT          │
+│     │ name        │ VARCHAR(100) │
+│     │ course      │ VARCHAR(50)  │
+│     │ year_level  │ INT          │
+└─────────────────────────────────────┘
+            </div>
+        </div>
+
+        <div class="notes">
+            <h3>📝 Notes</h3>
+            <ul>
+                <li><strong>id</strong>: Unique identifier for each student record (Primary Key, Auto-incremented)</li>
+                <li><strong>name</strong>: Full name of the student (Required field)</li>
+                <li><strong>course</strong>: Course/program the student is enrolled in (e.g., BSIT, BSCS)</li>
+                <li><strong>year_level</strong>: Current academic year level of the student</li>
+                <li>This is a simple single-table design suitable for basic student management</li>
+                <li>The system can be extended in the future with additional tables for courses, enrollments, grades, etc.</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'default',
+            themeVariables: {
+                primaryColor: '#667eea',
+                primaryTextColor: '#fff',
+                primaryBorderColor: '#764ba2',
+                lineColor: '#667eea',
+                secondaryColor: '#f8f9fa',
+                tertiaryColor: '#fff'
+            }
+        });
+    </script>
+</body>
+</html>
+
